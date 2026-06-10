@@ -1,0 +1,198 @@
+<!DOCTYPE html>
+<html lang="pl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Alchemiczny Manuskrypt - Sala Mroku</title>
+    <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@400;700&family=Special+Elite&display=swap" rel="stylesheet">
+    <style>
+        body {
+            background-color: #06130c;
+            color: #e0cfab;
+            font-family: 'Special Elite', serif;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            min-height: 100vh;
+            margin: 0;
+            padding: 20px;
+            box-sizing: border-box;
+        }
+        .container {
+            background: radial-gradient(circle, #0d2b1d 0%, #071710 100%);
+            border: 2px solid #c5a059;
+            box-shadow: 0 0 30px rgba(197, 160, 89, 0.2);
+            max-width: 700px;
+            width: 100%;
+            padding: 40px;
+            border-radius: 5px;
+            text-align: center;
+        }
+        h1, h2, h3 {
+            font-family: 'Cinzel', serif;
+            color: #c5a059;
+            letter-spacing: 2px;
+        }
+        p {
+            line-height: 1.6;
+            font-size: 1.1rem;
+        }
+        .input-group {
+            margin: 25px 0;
+            text-align: left;
+        }
+        label {
+            display: block;
+            margin-bottom: 8px;
+            color: #c5a059;
+            font-size: 0.95rem;
+        }
+        input {
+            width: 100%;
+            padding: 12px;
+            background-color: #05140e;
+            border: 1px solid #c5a059;
+            color: #e0cfab;
+            font-family: 'Special Elite', monospace;
+            font-size: 1rem;
+            border-radius: 4px;
+            box-sizing: border-box;
+        }
+        input:focus {
+            outline: none;
+            box-shadow: 0 0 10px rgba(197, 160, 89, 0.5);
+        }
+        button {
+            background-color: #c5a059;
+            color: #06130c;
+            border: none;
+            padding: 15px 30px;
+            font-family: 'Cinzel', serif;
+            font-weight: bold;
+            font-size: 1rem;
+            cursor: pointer;
+            letter-spacing: 1px;
+            transition: all 0.3s ease;
+            margin-top: 10px;
+            width: 100%;
+            border-radius: 4px;
+        }
+        button:hover {
+            background-color: #e0cfab;
+            box-shadow: 0 0 15px rgba(224, 207, 171, 0.4);
+        }
+        .error {
+            color: #ff6b6b;
+            margin-top: 15px;
+            display: none;
+            font-size: 0.95rem;
+        }
+        #manuscript-section {
+            display: none;
+            text-align: left;
+            border-top: 1px dashed #c5a059;
+            margin-top: 20px;
+            padding-top: 25px;
+        }
+        .highlight {
+            color: #c5a059;
+            font-weight: bold;
+        }
+        .symbol-box {
+            border-bottom: 1px solid rgba(197, 160, 89, 0.3);
+            padding: 15px 0;
+        }
+    </style>
+</head>
+<body>
+
+<div class="container">
+    <!-- ETAP 1: Blokada Klątw i Rytuałów -->
+    <div id="lock-section">
+        <h1>A r c h i w u m</h1>
+        <h2>Zabezpieczenie Magiczne</h2>
+        <p>Manuskrypt alchemiczny został zapieczętowany potrójną więzią czarnomagicznych rytuałów i klątw. Podaj poprawne formuły lub nazwy, aby zdjąć blokadę:</p>
+        
+        <div class="input-group">
+            <label>1. Najstraszniejszy z czarnomagicznych rytuałów, pozwalający na rozszczepienie duszy i zamknięcie jej cząstki w przedmiocie to utworzenie... (liczba mnoga):</label>
+            <input type="text" id="ans1" placeholder="Wpisz odpowiedź...">
+        </div>
+        
+        <div class="input-group">
+            <label>2. Przekleństwo, które więzi ofiarę w ciele węża, przekazywane genetycznie z matki na córkę, to klątwa... (nazwa statusu kobiety):</label>
+            <input type="text" id="ans2" placeholder="Wpisz odpowiedź...">
+        </div>
+        
+        <div class="input-group">
+            <label>3. Rytuał odrodzenia Lorda Voldemorta w czwartej części wymagał trzech składników: Kości ojca, Ciała sługi oraz... (czyjej i czego?):</label>
+            <input type="text" id="ans3" placeholder="Wpisz trzy słowa, np. krwi wroga...">
+        </div>
+        
+        <button onclick="checkAnswers()">Zdejmij Pieczęcie</button>
+        <div id="error-msg" class="error">Formuły ochronne nie pasują. Blokada manuskryptu pozostaje nienaruszona...</div>
+    </div>
+
+    <!-- ETAP 2: Odblokowany Manuskrypt Alchemiczny -->
+    <div id="manuscript-section">
+        <h1>🔓 Manuskrypt Otwarty</h1>
+        <h2>Księga Podstawowych Symboli Alchemicznych</h2>
+        <p>Pieczęcie opadły. Przed Twoimi oczami ukazuje się utracona wiedza o hermetycznych znakach. Waszym zadaniem jest dopasowanie poniższych opisów do odpowiednich symboli z listy.</p>
+        
+        <p class="highlight" style="text-align: center; font-size: 1.2rem; border: 1px solid #c5a059; padding: 10px;">
+            Dostępne symbole: Ouroboros, Nigredo, Król i Królowa, Pawi ogon, Feniks, Jajo filozoficzne.
+        </p>
+
+        <div class="symbol-box">
+            <p><span class="highlight">[Opis A]</span> Wąż lub smok pożerający własny ogon. Symbolizuje wieczny powrót, nieskończoność, cykliczność czasu oraz jedność materii, która nigdy nie ginie, a jedynie zmienia formę.</p>
+        </div>
+
+        <div class="symbol-box">
+            <p><span class="highlight">[Opis B]</span> Hermetyczne naczynie, w którym zachodzi Wielkie Dzieło. Symbolizuje bezpieczną, zamkniętą przestrzeń (mikrokosmos), w której pierwiastki muszą zostać ogrzane, aby narodził się Kamień.</p>
+        </div>
+
+        <div class="symbol-box">
+            <p><span class="highlight">[Opis C]</span> Pierwsza faza Wielkiego Dzieła – faza czerni. Reprezentuje rozpad pierwotnej materii, gnicie, śmierć starego ego oraz chaos, z którego dopiero wyłoni się czystość.</p>
+        </div>
+
+        <div class="symbol-box">
+            <p><span class="highlight">[Opis D]</span> Alchemiczne i mistyczne małżeństwo przeciwieństw. Reprezentuje zjednoczenie dwóch skrajnych sił wszechświata: męskiej i żeńskiej, słońca i księżyca, siarki i rtęci.</p>
+        </div>
+
+        <div class="symbol-box">
+            <p><span class="highlight">[Opis E]</span> Mistyczny ptak odradzający się z popiołów. Oznacza ostateczny etap alchemicznej transformacji (Rubedo), triumf nad śmiercią, nieśmiertelność oraz doskonałość Kamienia Filozoficznego.</p>
+        </div>
+
+        <div class="symbol-box">
+            <p><span class="highlight">[Opis F]</span> Moment w procesie alchemicznym, w którym w naczyniu pojawia się feeria niesamowitych barw. Zwiastuje bliski koniec fazy oczyszczenia i przejście do ostatecznych etapów dzieła.</p>
+        </div>
+
+        <div style="background: rgba(197, 160, 89, 0.1); padding: 20px; border-radius: 4px; border: 1px solid #c5a059; margin-top: 30px;">
+            <h3 style="margin-top: 0;">📜 ZADANIE KOŃCOWE</h3>
+            <p>Przyporządkujcie Opisy (A, B, C, D, E, F) do właściwych nazw symboli.</p>
+            <p>Rozwiązanie prześlijcie bezpośrednio do Scarlett na adres:<br>
+            <span class="highlight" style="font-size: 1.2rem;">scarlettserpentis@gmail.com</span></p>
+        </div>
+    </div>
+</div>
+
+<script {id="alchemy-script"}>
+function checkAnswers() {
+    var a1 = document.getElementById('ans1').value.toLowerCase().trim();
+    var a2 = document.getElementById('ans2').value.toLowerCase().trim();
+    var a3 = document.getElementById('ans3').value.toLowerCase().trim();
+    
+    var correct1 = (a1 === "horkruksów" || a1 === "horkruksy" || a1 === "horkruksow");
+    var correct2 = (a2 === "maledictus" || a2 === "maledictusa");
+    var correct3 = (a3 === "krwi wroga" || a3 === "krew wroga");
+    
+    if(correct1 && correct2 && correct3) {
+        document.getElementById('lock-section').style.display = 'none';
+        document.getElementById('manuscript-section').style.display = 'block';
+    } else {
+        document.getElementById('error-msg').style.display = 'block';
+    }
+}
+</script>
+
+</body>
+</html>
